@@ -232,10 +232,10 @@ func main() {
 
 ### Tasks
 
-- [ ] Run with LedFx active
-- [ ] Verify scene switches happen
+- [x] Run with LedFx active
+- [x] Verify scene switches happen
 - [ ] Tune sensitivity if needed (--sensitivity flag)
-- [ ] Test with different music
+- [x] Test with different music
 - [ ] Note what's missing for next iteration
 
 ### Success Criteria
