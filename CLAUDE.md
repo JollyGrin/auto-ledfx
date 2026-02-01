@@ -1,2 +1,3 @@
-- ONLY on fresh context: load PLAN.MD then SKILLS.md, then check checklist for next steps
-- always document your progress in @CHECKLIST.md at the end of completing a phase.
+- ONLY on fresh context: load SKILLS.md, then check docs/\_current for prd & checklist for next steps
+- always document your progress in the docs/\_current/checklist\*.md at the end of completing a phase.
+- when running server: if there is a port conflict (old one didn't shut down) just run cli command killports PORT (replace port with desired port to kill)
