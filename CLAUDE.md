@@ -1,1 +1,2 @@
+- ONLY on fresh context: load PLAN.MD then SKILLS.md, then check checklist for next steps
 - always document your progress in @CHECKLIST.md at the end of completing a phase.

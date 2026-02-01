@@ -262,12 +262,12 @@ When resuming work, read these files in order:
 After MVP works:
 
 - [ ] Config file (YAML)
-- [ ] Device selection UI
 - [ ] Buildup detection (rising energy, low bass)
 - [ ] Bass drop detection
 - [ ] More scene rules (not just alternation)
 - [ ] Tempo tracking
 - [ ] Web UI for monitoring
+- [ ] Device selection UI
 
 ---
 
