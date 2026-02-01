@@ -1,0 +1,1 @@
+- always document your progress in @CHECKLIST.md at the end of completing a phase.

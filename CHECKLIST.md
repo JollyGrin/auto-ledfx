@@ -23,19 +23,19 @@ NOTE! Context recovery: Each phase references specific docs. When resuming, read
 
 ---
 
-## Phase 1: Project Setup
+## Phase 1: Project Setup ✓
 
 **Goal**: Compilable Go project with dependencies
 
 ### Tasks
 
-- [ ] `go mod init auto-ledfx`
-- [ ] Add dependencies:
+- [x] `go mod init auto-ledfx`
+- [x] Add dependencies:
   - `github.com/gen2brain/malgo` (audio capture)
-  - `github.com/mjibson/go-dsp/fft` (FFT)
-  - `github.com/mjibson/go-dsp/window` (Hann window)
-- [ ] Create `main.go` with placeholder main()
-- [ ] Verify: `go build` succeeds
+  - `github.com/madelynnblue/go-dsp/fft` (FFT) - note: transferred from mjibson
+  - `github.com/madelynnblue/go-dsp/window` (Hann window)
+- [x] Create `main.go` with placeholder main()
+- [x] Verify: `go build` succeeds
 
 ### Reference
 
@@ -43,18 +43,18 @@ NOTE! Context recovery: Each phase references specific docs. When resuming, read
 
 ---
 
-## Phase 2: LedFx Client
+## Phase 2: LedFx Client ✓
 
 **Goal**: Can list and switch scenes via API
 
 ### Tasks
 
-- [ ] Create `ledfx.go`
-- [ ] Implement `ListScenes() ([]Scene, error)`
+- [x] Create `ledfx.go`
+- [x] Implement `ListScenes() ([]Scene, error)`
   - GET `http://localhost:8888/api/scenes`
-- [ ] Implement `ActivateScene(id string) error`
-  - PUT `http://localhost:8888/api/scenes` with `{"id": "..."}`
-- [ ] Test manually: run, see scenes, switch one
+- [x] Implement `ActivateScene(id string) error`
+  - PUT `http://localhost:8888/api/scenes` with `{"id": "...", "action": "activate"}`
+- [x] Test manually: `./auto-ledfx --list-scenes` and `./auto-ledfx --activate <id>`
 
 ### API Shape
 
@@ -80,17 +80,17 @@ func (c *Client) ActivateScene(id string) error
 
 ---
 
-## Phase 3: Audio Capture
+## Phase 3: Audio Capture ✓
 
 **Goal**: Receive audio frames from system input
 
 ### Tasks
 
-- [ ] Create `audio.go`
-- [ ] Implement device enumeration (optional, can use default)
-- [ ] Implement capture loop with callback
-- [ ] Send frames to channel as `[]float32`
-- [ ] Test: print frame count, verify audio flowing
+- [x] Create `audio.go`
+- [x] Implement device enumeration (`--list-devices`)
+- [x] Implement capture loop with callback
+- [x] Send frames to channel as `[]float32`
+- [x] Test: `./auto-ledfx --test-audio` prints frame count
 
 ### API Shape
 
@@ -111,18 +111,18 @@ func StartCapture(ctx context.Context, cfg AudioConfig) (<-chan []float32, error
 
 ---
 
-## Phase 4: Onset Detection
+## Phase 4: Onset Detection ✓
 
 **Goal**: Detect beats from audio frames
 
 ### Tasks
 
-- [ ] Create `analyze.go`
-- [ ] Implement Hann windowing
-- [ ] Implement spectral flux (half-wave rectified)
-- [ ] Implement adaptive threshold
-- [ ] Output: channel of onset events
-- [ ] Test: print "BEAT" when onset detected, verify with music
+- [x] Create `analyze.go`
+- [x] Implement Hann windowing
+- [x] Implement spectral flux (half-wave rectified)
+- [x] Implement adaptive threshold
+- [x] Output: OnsetEvent from Process method
+- [x] Test: `./auto-ledfx --test-onset` prints BEAT on detection
 
 ### API Shape
 
@@ -175,20 +175,20 @@ return nil
 
 ---
 
-## Phase 5: Wire It Together
+## Phase 5: Wire It Together ✓
 
 **Goal**: Working MVP that switches scenes on beats
 
 ### Tasks
 
-- [ ] In `main.go`:
-  - Parse flags: `--host`, `--sensitivity`
+- [x] In `main.go`:
+  - Parse flags: `--host`, `--sensitivity`, `--throttle`, `--scenes`
   - Start audio capture
   - Create analyzer
-  - Connect to LedFx, get 2 scene IDs
+  - Connect to LedFx, get 2 scene IDs (auto-detect or via --scenes)
   - On onset: alternate between scenes
-  - Throttle: min 2 seconds between switches
-- [ ] Test with actual music and LedFx running
+  - Throttle: min 2 seconds between switches (configurable)
+- [ ] Test with actual music and LedFx running (Phase 6)
 
 ### Main Loop
 
