@@ -1,3 +1,5 @@
+NOTE! Context recovery: Each phase references specific docs. When resuming, read PLAN.md → SKILLS.md → CHECKLIST.md → relevant research doc.
+
 # MVP Checklist: auto-ledfx
 
 ## Architecture Overview
@@ -13,6 +15,7 @@
 ```
 
 **Files**: 4 total
+
 - `main.go` - CLI entry, wiring
 - `audio.go` - capture via malgo
 - `analyze.go` - FFT, spectral flux, onset detection
@@ -21,9 +24,11 @@
 ---
 
 ## Phase 1: Project Setup
+
 **Goal**: Compilable Go project with dependencies
 
 ### Tasks
+
 - [ ] `go mod init auto-ledfx`
 - [ ] Add dependencies:
   - `github.com/gen2brain/malgo` (audio capture)
@@ -33,14 +38,17 @@
 - [ ] Verify: `go build` succeeds
 
 ### Reference
+
 - `docs/research/awesome-go-audio.md` - dependency choices
 
 ---
 
 ## Phase 2: LedFx Client
+
 **Goal**: Can list and switch scenes via API
 
 ### Tasks
+
 - [ ] Create `ledfx.go`
 - [ ] Implement `ListScenes() ([]Scene, error)`
   - GET `http://localhost:8888/api/scenes`
@@ -49,6 +57,7 @@
 - [ ] Test manually: run, see scenes, switch one
 
 ### API Shape
+
 ```go
 type Client struct {
     BaseURL string
@@ -66,14 +75,17 @@ func (c *Client) ActivateScene(id string) error
 ```
 
 ### Reference
+
 - `PLAN.md` lines 15-19 - API endpoints
 
 ---
 
 ## Phase 3: Audio Capture
+
 **Goal**: Receive audio frames from system input
 
 ### Tasks
+
 - [ ] Create `audio.go`
 - [ ] Implement device enumeration (optional, can use default)
 - [ ] Implement capture loop with callback
@@ -81,6 +93,7 @@ func (c *Client) ActivateScene(id string) error
 - [ ] Test: print frame count, verify audio flowing
 
 ### API Shape
+
 ```go
 type AudioConfig struct {
     SampleRate uint32  // 44100
@@ -92,15 +105,18 @@ func StartCapture(ctx context.Context, cfg AudioConfig) (<-chan []float32, error
 ```
 
 ### Reference
+
 - `docs/research/awesome-go-audio.md` - malgo callback pattern
 - `SKILLS.md` section 4 - Audio I/O Patterns
 
 ---
 
 ## Phase 4: Onset Detection
+
 **Goal**: Detect beats from audio frames
 
 ### Tasks
+
 - [ ] Create `analyze.go`
 - [ ] Implement Hann windowing
 - [ ] Implement spectral flux (half-wave rectified)
@@ -109,6 +125,7 @@ func StartCapture(ctx context.Context, cfg AudioConfig) (<-chan []float32, error
 - [ ] Test: print "BEAT" when onset detected, verify with music
 
 ### API Shape
+
 ```go
 type Analyzer struct {
     prevSpectrum []float64
@@ -125,6 +142,7 @@ func (a *Analyzer) Process(frame []float32) *OnsetEvent
 ```
 
 ### Algorithm (from SKILLS.md)
+
 ```go
 // 1. Window
 windowed := window.Hann(frame)
@@ -151,15 +169,18 @@ return nil
 ```
 
 ### Reference
+
 - `SKILLS.md` section 2 - Algorithm Patterns
 - `docs/research/beat-and-tempo-tracking.md` - spectral flux details
 
 ---
 
 ## Phase 5: Wire It Together
+
 **Goal**: Working MVP that switches scenes on beats
 
 ### Tasks
+
 - [ ] In `main.go`:
   - Parse flags: `--host`, `--sensitivity`
   - Start audio capture
@@ -170,6 +191,7 @@ return nil
 - [ ] Test with actual music and LedFx running
 
 ### Main Loop
+
 ```go
 func main() {
     ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
@@ -198,15 +220,18 @@ func main() {
 ```
 
 ### Reference
+
 - `SKILLS.md` section 5 - MVP Development Skills
 - `PLAN.md` - full context
 
 ---
 
 ## Phase 6: Test & Tune
+
 **Goal**: Actually works with your setup
 
 ### Tasks
+
 - [ ] Run with LedFx active
 - [ ] Verify scene switches happen
 - [ ] Tune sensitivity if needed (--sensitivity flag)
@@ -214,6 +239,7 @@ func main() {
 - [ ] Note what's missing for next iteration
 
 ### Success Criteria
+
 - Scenes alternate on bass hits
 - No crashes
 - Responsive (< 100ms from beat to switch)
@@ -223,6 +249,7 @@ func main() {
 ## Context Recovery
 
 When resuming work, read these files in order:
+
 1. `PLAN.md` - project goal and architecture
 2. `SKILLS.md` - implementation patterns
 3. `CHECKLIST.md` - current progress (this file)
@@ -233,6 +260,7 @@ When resuming work, read these files in order:
 ## Post-MVP Enhancements (DO NOT START YET)
 
 After MVP works:
+
 - [ ] Config file (YAML)
 - [ ] Device selection UI
 - [ ] Buildup detection (rising energy, low bass)
