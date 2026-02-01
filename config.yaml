@@ -1,0 +1,20 @@
+# auto-ledfx configuration
+
+ledfx:
+  host: "http://localhost:8888"
+
+detection:
+  sensitivity: 0.5
+  throttle: 2s
+  energy_window: 5s
+  energy_low_threshold: 0.3
+  energy_high_threshold: 0.7
+
+scenes:
+  reactive:
+    - dean-blade
+    - dean-rainbow
+    - dean-red
+  ambient:
+    - low-fire
+  flash: []
